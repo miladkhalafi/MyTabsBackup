@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyTabs Backup</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="app__main">
+        <header class="hero">
+          <div class="hero__badge" aria-hidden="true">TXT</div>
+          <div class="hero__text">
+            <h1 class="hero__title" title="One URL per line · Grouped folders · Saved under Downloads">
+              MyTabs Backup
+            </h1>
+            <p class="hero__stats" aria-live="polite">
+              <span class="hero__stat-num" id="statTabs">—</span>
+              <span class="hero__stat-sep"> tabs · </span>
+              <span class="hero__stat-num" id="statGroups">—</span>
+              <span class="hero__stat-sep"> folders</span>
+            </p>
+          </div>
+        </header>
+
+        <section class="controls" aria-label="Export options">
+          <div class="controls-row">
+            <div class="field field--compact">
+              <span class="field__label" id="scopeLabel">Scope</span>
+              <div class="segmented" role="group" aria-labelledby="scopeLabel">
+                <button type="button" class="segmented__btn is-active" data-scope="window" id="btnWindow">
+                  Window
+                </button>
+                <button type="button" class="segmented__btn" data-scope="all" id="btnAll">All</button>
+              </div>
+            </div>
+            <div class="field field--compact">
+              <span class="field__label" id="backupModeLabel">Backup</span>
+              <div class="segmented" role="group" aria-labelledby="backupModeLabel">
+                <button type="button" class="segmented__btn is-active" data-backup="all" id="btnBackupAll">
+                  All
+                </button>
+                <button type="button" class="segmented__btn" data-backup="pick" id="btnBackupPick">
+                  Pick
+                </button>
+              </div>
+            </div>
+          </div>
+          <label class="check" id="includePinnedWrap">
+            <input type="checkbox" id="includePinned" checked />
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__text">Pinned tabs</span>
+          </label>
+        </section>
+
+        <section
+          class="tabs-unified"
+          id="tabsUnified"
+          data-backup-mode="all"
+          data-list-focus="group"
+          aria-label="Tabs"
+        >
+          <div class="tabs-unified__toolbar">
+            <div class="field field--compact field--toolbar">
+              <span class="field__label" id="listFocusLabel">List</span>
+              <div class="segmented" role="group" aria-labelledby="listFocusLabel">
+                <button type="button" class="segmented__btn" id="btnListFocusBackup">Backup</button>
+                <button type="button" class="segmented__btn is-active" id="btnListFocusGroup">Group</button>
+              </div>
+            </div>
+            <div class="toolbar-group" id="bulkToolbar">
+              <span class="toolbar-label" id="bulkLabel">Rows</span>
+              <button type="button" class="btn-mini" id="bulkAll">All</button>
+              <button type="button" class="btn-mini" id="bulkNone">None</button>
+            </div>
+          </div>
+          <p class="tabs-unified__hint" id="tabsUnifiedHint"></p>
+          <ul class="tab-pick tab-pick--unified" id="unifiedTabList" role="list"></ul>
+          <div class="grouping-inline">
+            <label class="field__label" for="newGroupName">Group name</label>
+            <input
+              type="text"
+              id="newGroupName"
+              class="text-input"
+              placeholder="Optional"
+              maxlength="120"
+              autocomplete="off"
+            />
+            <div class="grouping-actions">
+              <button type="button" class="btn btn--secondary" id="createGroupBtn" disabled>Create</button>
+              <button type="button" class="btn btn--secondary" id="ungroupBtn" disabled>Ungroup</button>
+            </div>
+          </div>
+          <p class="grouping-status" id="groupingStatus" role="status"></p>
+        </section>
+
+        <section class="panel" aria-label="Export folder preview">
+          <div class="panel__head">
+            <h2 class="panel__title">Folders</h2>
+            <span class="panel__hint" id="scopeHint">This window</span>
+          </div>
+          <div class="panel__body">
+            <ul class="groups" id="groupList"></ul>
+            <p class="empty" id="emptyState" hidden>Nothing to export.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer footer--sticky">
+        <p class="path-hint">
+          <span class="path-hint__label">Output</span>
+          <code class="path-hint__code">Downloads / MyTabsBackup / export-…</code>
+        </p>
+        <p class="export-hint" id="exportHint" hidden role="status" aria-live="polite">
+          Select one or more tabs above.
+        </p>
+        <button type="button" class="btn btn--primary" id="exportBtn">
+          <span class="btn__spinner" id="exportSpinner" aria-hidden="true"></span>
+          <span id="exportLabel">Export</span>
+        </button>
+        <p class="status" id="statusLine" role="status"></p>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
